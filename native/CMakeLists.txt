@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(ShortcutBadgeNative LANGUAGES CXX RC)
+
+add_executable(ShortcutBadgeNative WIN32 main.cpp images.cpp settings.cpp app.rc)
+target_compile_features(ShortcutBadgeNative PRIVATE cxx_std_20)
+target_compile_definitions(ShortcutBadgeNative PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+set_property(TARGET ShortcutBadgeNative PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+target_compile_options(ShortcutBadgeNative PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/utf-8;/W4;/permissive->")
+target_link_options(ShortcutBadgeNative PRIVATE /MANIFEST:NO)
+target_link_libraries(ShortcutBadgeNative PRIVATE advapi32 comctl32 comdlg32 gdiplus ole32 shell32 uuid windowscodecs)
